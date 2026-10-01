@@ -1,0 +1,46 @@
+{
+  "lines": [
+    {
+      "name": "walkway",
+      "start": [
+        0.55,
+        0.35
+      ],
+      "end": [
+        0.55,
+        0.96
+      ],
+      "in_side": 1,
+      "hysteresis": 0.012,
+      "confirm_frames": 3,
+      "max_gap_seconds": 0.5
+    }
+  ],
+  "zones": [
+    {
+      "name": "foreground",
+      "points": [
+        [
+          0.05,
+          0.65
+        ],
+        [
+          0.95,
+          0.65
+        ],
+        [
+          0.95,
+          0.98
+        ],
+        [
+          0.05,
+          0.98
+        ]
+      ],
+      "dwell_seconds": 5.0
+    }
+  ],
+  "initial_occupancy": null,
+  "quality_stride": 10,
+  "scene_cut_threshold": 0.75
+}

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "footfall-lab"
+version = "0.1.0"
+description = "Auditable pedestrian counting, video review, and reproducible reliability experiments."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "AGPL-3.0-or-later"
+authors = [{name = "S. Ananth Kumar"}]
+dependencies = [
+  "numpy>=1.26,<3", "opencv-python>=4.10,<5", "pydantic>=2.10,<3",
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "python-multipart>=0.0.20,<1",
+  "scipy>=1.14,<2", "psutil>=6,<8", "imageio-ffmpeg>=0.6,<1"
+]
+
+[project.optional-dependencies]
+vision = ["ultralytics==8.4.171", "lap>=0.5.12,<1"]
+export = ["onnx>=1.17,<2", "onnxruntime>=1.20,<2", "onnxslim>=0.1.50,<1"]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "httpx>=0.28,<1", "ruff>=0.11,<1"]
+
+[project.scripts]
+footfall = "footfall.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+footfall = ["web/*", "configs/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

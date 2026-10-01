@@ -1,0 +1,19 @@
+{
+  "protocol": "TrackEval MOT17 train-sequence evaluation on downscaled archival video",
+  "sequence": "MOT17-02-DPM",
+  "trackeval_commit": "12c8791b303e0a0b50f753af204249e622d0281a",
+  "do_preproc": true,
+  "coordinate_scale_to_original": [
+    2.0,
+    2.0
+  ],
+  "frames": 600,
+  "HOTA": 29.3614611862713,
+  "DetA": 18.75032348020046,
+  "AssA": 46.268325558103385,
+  "IDF1": 31.055175862643775,
+  "MOTA": 17.35643937355363,
+  "ID_switches": 56,
+  "ground_truth_detections": 18581,
+  "notes": "Not the full benchmark or an official test result. No model fine-tuning performed."
+}

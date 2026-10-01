@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Footfall Lab — Video analytics workspace</title><link rel="stylesheet" href="/style.css"></head>
+<body><aside class="sidebar"><a class="brand" href="/"><span class="logo">↗</span>Footfall<span class="muted">Lab</span></a>
+<div class="nav-label">WORKSPACE</div><button class="nav active" id="navOverview">◫ &nbsp; Analysis studio</button>
+<button class="nav" id="navReview">◎ &nbsp; Crossing review</button><div class="nav-label">RECENT RUNS</div><div id="runsList" class="runs"></div>
+<div class="sidebar-foot"><span class="status-dot"></span> Local workspace<p>Video stays on your machine.<br>Anonymous, temporary track IDs.</p><a href="/docs" target="_blank" rel="noreferrer">API documentation ↗</a></div></aside>
+<main><header><div><div class="eyebrow">COMPUTER VISION / RELIABILITY WORKSPACE</div><h1>Understand the flow.</h1><p>Count crossings. Inspect the evidence. Know the limits.</p></div><span class="pill">● &nbsp; OFFLINE VIDEO ANALYTICS</span></header>
+<div id="message" role="status" class="message hidden"></div>
+<section id="studio">
+<div class="top-grid"><article class="panel setup"><div class="section-top"><h2>01 / Set up a scene</h2><span class="tag">CONFIGURE</span></div>
+<label for="source">Video source</label><div class="row"><select id="source"><option value="">Choose a video</option></select><label class="button secondary upload">Upload<input id="upload" type="file" accept="video/*" hidden></label></div>
+<p class="hint">MP4 recommended · up to 512 MB · fixed camera</p>
+<div class="row split"><div><label for="tracker">Tracker</label><select id="tracker"><option value="bytetrack">ByteTrack</option><option value="botsort">BoT-SORT</option></select></div><div><label for="backend">Inference</label><select id="backend"><option value="pytorch">PyTorch / CPU</option><option value="onnx">ONNX / CPU</option><option value="cuda">PyTorch / GPU 0</option></select></div></div>
+<div class="row split"><div><label for="imgsz">Image size</label><select id="imgsz"><option>320</option><option selected>640</option><option>960</option></select></div><div><label for="effect">Stress condition</label><select id="effect"><option value="none">Original video</option><option value="dim">Low light ×0.4</option><option value="blur">Gaussian blur</option><option value="drop">Drop every 5th detection</option></select></div></div>
+<div class="divider"></div><div class="row"><button class="button secondary" id="drawLine">Draw crossing line</button><button class="button secondary" id="drawZone">Draw zone</button></div>
+<p id="drawHint" class="hint">Click two points on the preview to set the line. IN follows the arrow's screen-left side.</p>
+<div class="row"><button class="text-button" id="flipDirection">⇄ Reverse IN direction</button><button class="text-button" id="clearZone">Clear zones</button></div>
+<details><summary>Advanced configuration</summary><label for="config">Normalized coordinates · JSON</label><textarea id="config" rows="12" spellcheck="false"></textarea><button class="button secondary" id="applyConfig">Apply JSON</button></details>
+<button class="button primary wide" id="run">Analyze video <span>↗</span></button><button class="button secondary wide hidden" id="cancel">Cancel run</button>
+</article><article class="panel scene"><div class="section-top"><h2>02 / Scene preview</h2><span class="tag" id="sourceInfo">NO VIDEO SELECTED</span></div>
+<div class="scene-stage" id="sceneStage"><img id="preview" alt="Selected video first frame" hidden><canvas id="geometry"></canvas><div id="emptyScene" class="empty"><span class="empty-icon">⌁</span><h3>Your scene, mapped.</h3><p>Choose a sample video or upload a recording.<br>Draw a line where crossings should be counted.</p></div></div>
+<div class="scene-footer"><span><i class="legend green"></i> Counting line</span><span><i class="legend blue"></i> Visible zone</span><span id="directionInfo">IN: positive side</span></div>
+<div class="note"><strong>What is counted?</strong> A confirmed track crossing a finite line. People visible in a zone are a separate measurement; crossing totals do not establish building occupancy.</div>
+</article></div>
+<section class="results hidden" id="results"><div class="result-heading"><div><div class="eyebrow">RUN INSIGHTS</div><h2 id="runTitle">Your analysis</h2></div><span class="pill" id="runStatus">READY</span></div>
+<div class="progress hidden" id="progress"><div></div></div><div class="metrics"><article><span>IN crossings</span><strong id="inCount">—</strong><small>Confirmed positive-direction events</small></article><article><span>OUT crossings</span><strong id="outCount">—</strong><small>Confirmed reverse-direction events</small></article><article><span>Processing rate</span><strong id="fps">—</strong><small>FPS including render and writes</small></article><article><span>Event F1</span><strong id="f1">Unmeasured</strong><small id="evalNote">Requires independent crossing labels</small></article></div>
+<div class="analysis-grid"><article class="panel"><div class="section-top"><h2>Annotated playback</h2><a id="videoDownload" class="text-button" download>Download video ↗</a></div><video id="outputVideo" controls playsinline preload="metadata"></video><div class="chart-title">Observed people over time <span>Current visible tracks, not unique visitors</span></div><svg id="timeline" viewBox="0 0 800 120" role="img" aria-label="Observed people over time"></svg></article>
+<article class="panel"><div class="section-top"><h2>Crossing evidence</h2><a id="eventsDownload" class="text-button" download>CSV ↗</a></div><p class="hint">Select an event to jump to its video timestamp.</p><div id="events" class="events"></div></article></div>
+<div class="report-footer"><span id="provenance"></span><a id="reportDownload" class="button secondary" target="_blank" rel="noreferrer">Open run report ↗</a><button id="openReview" class="button secondary">Review & evaluate</button></div>
+</section></section>
+<section id="review" class="hidden"><div class="panel"><div class="section-top"><h2>Independent crossing review</h2><button class="button secondary" id="backStudio">Back to studio</button></div>
+<p>Watch the original footage and mark crossings yourself. Predictions are hidden here to reduce annotation bias. Add every crossing for the selected line, including ones the model missed.</p>
+<div class="review-grid"><div class="review-player"><video id="reviewVideo" controls playsinline preload="metadata"></video><canvas id="reviewCanvas"></canvas></div><div><label for="reviewLine">Counting line</label><select id="reviewLine"></select>
+<p class="hint">Pause near a crossing and click its position on the video. Use the buttons below to assign direction.</p><div class="row"><button id="addIn" class="button primary">+ IN event</button><button id="addOut" class="button secondary">+ OUT event</button></div>
+<p id="reviewPosition" class="hint">Position optional · timestamp comes from the player</p><div id="labels" class="events"></div>
+<label class="check"><input id="reviewConfirmed" type="checkbox">I independently reviewed the full clip and labelled every relevant crossing.</label>
+<div class="row"><button id="saveLabels" class="button secondary">Export labels</button><button id="score" class="button primary">Evaluate run</button></div>
+<p class="hint">Matches require the same line and direction, within 0.75 seconds and 0.1 normalized image distance when a point is labelled.</p></div></div>
+</div></section><footer>Footfall Lab <span>Reproducible experiments. Inspectable decisions.</span></footer></main>
+<script src="/app.js"></script></body></html>

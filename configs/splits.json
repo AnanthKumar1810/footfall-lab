@@ -1,0 +1,11 @@
+{
+  "development": [
+    "MOT17-09-DPM"
+  ],
+  "evaluation": [
+    "MOT17-02-DPM"
+  ],
+  "future_night_test": [
+    "MOT17-04-DPM"
+  ]
+}

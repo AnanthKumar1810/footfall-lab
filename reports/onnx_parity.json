@@ -1,0 +1,76 @@
+{
+  "scope": "10 sampled MOT17-09 frames, identical square preprocessing, CPU",
+  "notes": "Checks exported detector consistency, not ground-truth accuracy. Main pipeline uses backend defaults.",
+  "frames": [
+    {
+      "frame": 1,
+      "pytorch_boxes": 12,
+      "onnx_boxes": 12,
+      "matched_iou_ge_095": 12,
+      "max_coordinate_delta_px": 0.000335693359375
+    },
+    {
+      "frame": 60,
+      "pytorch_boxes": 12,
+      "onnx_boxes": 12,
+      "matched_iou_ge_095": 12,
+      "max_coordinate_delta_px": 0.00018310546875
+    },
+    {
+      "frame": 120,
+      "pytorch_boxes": 8,
+      "onnx_boxes": 8,
+      "matched_iou_ge_095": 8,
+      "max_coordinate_delta_px": 9.1552734375e-05
+    },
+    {
+      "frame": 180,
+      "pytorch_boxes": 13,
+      "onnx_boxes": 13,
+      "matched_iou_ge_095": 13,
+      "max_coordinate_delta_px": 0.0001220703125
+    },
+    {
+      "frame": 240,
+      "pytorch_boxes": 19,
+      "onnx_boxes": 19,
+      "matched_iou_ge_095": 19,
+      "max_coordinate_delta_px": 0.000457763671875
+    },
+    {
+      "frame": 300,
+      "pytorch_boxes": 10,
+      "onnx_boxes": 10,
+      "matched_iou_ge_095": 10,
+      "max_coordinate_delta_px": 9.1552734375e-05
+    },
+    {
+      "frame": 360,
+      "pytorch_boxes": 27,
+      "onnx_boxes": 27,
+      "matched_iou_ge_095": 27,
+      "max_coordinate_delta_px": 0.00054931640625
+    },
+    {
+      "frame": 420,
+      "pytorch_boxes": 15,
+      "onnx_boxes": 15,
+      "matched_iou_ge_095": 15,
+      "max_coordinate_delta_px": 6.103515625e-05
+    },
+    {
+      "frame": 480,
+      "pytorch_boxes": 14,
+      "onnx_boxes": 14,
+      "matched_iou_ge_095": 14,
+      "max_coordinate_delta_px": 9.1552734375e-05
+    },
+    {
+      "frame": 525,
+      "pytorch_boxes": 12,
+      "onnx_boxes": 12,
+      "matched_iou_ge_095": 12,
+      "max_coordinate_delta_px": 0.00018310546875
+    }
+  ]
+}

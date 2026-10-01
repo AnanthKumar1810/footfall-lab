@@ -1,0 +1,60 @@
+{
+  "run_id": "mot17-09-byte",
+  "created_utc": "2026-10-01T14:17:54.472015+00:00",
+  "source_name": "MOT17-09.mp4",
+  "source_sha256": "44472faa5643b173fa9b0d4837d3018cd1f5c4a3f13ab4bc9f865cf552022f9d",
+  "config_sha256": "dd1043b2e5f57896a9f8d7590f71ea2ffd61dfe1f050cb778f93e0fc0b3586f8",
+  "mode": "detector-and-tracker",
+  "model": "yolo11n.pt",
+  "model_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "tracker": "bytetrack",
+  "device_requested": "cpu",
+  "detection_cache_used": false,
+  "effect": "none",
+  "imgsz": 640,
+  "threads": 4,
+  "source": {
+    "fps": 30.0,
+    "frames": 525,
+    "width": 960,
+    "height": 540,
+    "duration_seconds": 17.5
+  },
+  "frames_processed": 525,
+  "duration_seconds": 17.5,
+  "counts": {
+    "walkway": {
+      "in": 1,
+      "out": 8
+    }
+  },
+  "net_flow": -7,
+  "occupancy_balance": null,
+  "occupancy_warning": false,
+  "scene_resets": 0,
+  "quality_flagged_frames": {},
+  "event_count": 9,
+  "loop_fps_including_render_and_writes": 27.222734876733288,
+  "inference_tracking_ms_mean": 29.999020571011073,
+  "inference_tracking_ms_p95": 32.72361999843269,
+  "frame_processing_ms_p95": 40.473920007934794,
+  "end_to_end_seconds_including_load_and_encode": 22.73771439999109,
+  "peak_process_rss_mb_sampled": 432.890625,
+  "environment": {
+    "python": "3.12.14",
+    "system": "Windows",
+    "machine": "AMD64",
+    "packages": {
+      "footfall-lab": "0.1.0",
+      "numpy": "2.5.2",
+      "opencv-python": "4.14.0.94",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "ultralytics": "8.4.171",
+      "scipy": "1.18.1",
+      "fastapi": "0.142.2",
+      "onnxruntime": "1.30.0"
+    }
+  },
+  "accuracy_evaluated": false
+}

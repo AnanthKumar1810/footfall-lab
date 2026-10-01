@@ -1,0 +1,61 @@
+{
+  "provenance": "gt-derived-proxy",
+  "reference_notes": "Computed from consecutive marked pedestrian GT box bottom-centres, linear interpolation, no hysteresis/confirmation or production Counter used. Includes low-visibility labelled people. Not human-reviewed entry/exit annotations; box jitter, occlusion and body truncation affect truth.",
+  "prediction_count": 9,
+  "reference_count": 11,
+  "true_positives": 9,
+  "false_positives": 0,
+  "false_negatives": 2,
+  "precision": 1.0,
+  "recall": 0.8181818181818182,
+  "f1": 0.9,
+  "count_absolute_error": 2,
+  "directional_bin_count_mae": 0.25,
+  "bin_seconds": 5.0,
+  "time_tolerance_seconds": 0.75,
+  "spatial_tolerance_normalized": 0.1,
+  "mean_timing_error_seconds": 0.02567617865457968,
+  "matches": [
+    {
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "prediction": 2,
+      "reference": 2
+    },
+    {
+      "prediction": 3,
+      "reference": 3
+    },
+    {
+      "prediction": 4,
+      "reference": 5
+    },
+    {
+      "prediction": 5,
+      "reference": 7
+    },
+    {
+      "prediction": 6,
+      "reference": 8
+    },
+    {
+      "prediction": 7,
+      "reference": 9
+    },
+    {
+      "prediction": 8,
+      "reference": 10
+    }
+  ],
+  "unmatched_predictions": [],
+  "unmatched_references": [
+    4,
+    6
+  ]
+}

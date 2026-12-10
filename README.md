@@ -1,5 +1,13 @@
 # Footfall Lab
 
+## Review the project
+
+Review where and when a pedestrian crossing was counted.
+
+**Try it.** Start with the synthetic demo screenshot and its setup in the README. Use the local dashboard to inspect the event timestamp, review a crossing and download the run artifacts.
+
+For a browser-only walkthrough, clone or download the repository and open [`review/index.html`](review/index.html). The example cases require no account or API key.
+
 A local video analytics system for **auditable pedestrian crossing counts**. It combines a pretrained person detector, multi-object tracking, a tested finite-line event engine, a browser review interface, and repeatable evaluation on public video.
 
 ![Synthetic demo preview](docs/demo-preview.jpg)

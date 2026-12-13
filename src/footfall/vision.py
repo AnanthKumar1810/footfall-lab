@@ -18,11 +18,10 @@ os.environ.setdefault("YOLO_CONFIG_DIR", str(Path(".local").resolve()))
 class Vision:
     def __init__(self, model, tracker, fps, device="cpu", imgsz=640, threads=4):
         import torch
+        from ultralytics import YOLO
         from ultralytics.trackers.bot_sort import BOTSORT
         from ultralytics.trackers.byte_tracker import BYTETracker
         from ultralytics.utils import YAML, IterableSimpleNamespace
-
-        from ultralytics import YOLO
 
         torch.set_num_threads(threads)
         cv2.setNumThreads(threads)
